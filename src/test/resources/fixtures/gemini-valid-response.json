@@ -1,0 +1,13 @@
+{
+  "candidates": [
+    {
+      "content": {
+        "parts": [
+          {
+            "text": "{\"recipeFound\":true,\"name\":\"Chocolate Cake\",\"author\":\"Jane Baker\",\"description\":\"A rich chocolate cake recipe.\",\"images\":[\"https://example.com/cake.jpg\"],\"prepTimeMinutes\":20,\"cookTimeMinutes\":35,\"totalTimeMinutes\":55,\"servings\":\"8 slices\",\"category\":\"Dessert\",\"cuisine\":\"American\",\"ingredients\":[\"2 cups all-purpose flour\",\"1 cup granulated sugar\",\"1/2 cup cocoa powder\",\"2 eggs\",\"1 cup milk\"],\"instructions\":[{\"step\":1,\"section\":null,\"text\":\"Preheat oven to 350F.\"},{\"step\":2,\"section\":\"Batter\",\"text\":\"Mix dry ingredients in a large bowl.\"},{\"step\":3,\"section\":\"Batter\",\"text\":\"Add eggs and milk, mix until smooth.\"},{\"step\":4,\"section\":null,\"text\":\"Pour into greased pan and bake for 35 minutes.\"}],\"nutrition\":{\"calories\":\"350 calories\"}}"
+          }
+        ]
+      }
+    }
+  ]
+}

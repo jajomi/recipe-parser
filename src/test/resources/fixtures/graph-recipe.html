@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head><title>Graph Recipe</title></head>
+<body>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "name": "Recipe Page"
+    },
+    {
+      "@type": "Recipe",
+      "name": "Graph Wrapped Salad",
+      "author": "Jane Doe",
+      "description": "A fresh garden salad.",
+      "image": [
+        "https://example.com/salad1.jpg",
+        "https://example.com/salad2.jpg"
+      ],
+      "prepTime": "PT5M",
+      "cookTime": "PT0M",
+      "totalTime": "PT5M",
+      "recipeYield": "2",
+      "recipeCategory": "Salad",
+      "recipeCuisine": "Mediterranean",
+      "recipeIngredient": [
+        "1 head lettuce",
+        "2 tomatoes",
+        "1 cucumber"
+      ],
+      "recipeInstructions": [
+        "Chop all vegetables.",
+        "Toss in a bowl.",
+        "Serve with dressing."
+      ],
+      "nutrition": {
+        "@type": "NutritionInformation",
+        "calories": "120"
+      }
+    }
+  ]
+}
+</script>
+</body>
+</html>

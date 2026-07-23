@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head><title>Sectioned Recipe</title></head>
+<body>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Recipe",
+  "name": "Layered Pasta",
+  "author": [
+    {"@type": "Person", "name": "Mario"},
+    {"@type": "Person", "name": "Luigi"}
+  ],
+  "description": "A multi-layered pasta dish.",
+  "image": {
+    "url": "https://example.com/pasta.jpg"
+  },
+  "prepTime": "PT20M",
+  "cookTime": "PT1H30M",
+  "totalTime": "PT1H50M",
+  "recipeYield": ["6 servings", "6"],
+  "recipeCategory": ["Main Course", "Italian"],
+  "recipeCuisine": ["Italian", "Mediterranean"],
+  "recipeIngredient": [
+    "1 lb pasta",
+    "2 cups marinara",
+    "1 cup ricotta",
+    "2 cups mozzarella"
+  ],
+  "recipeInstructions": [
+    {
+      "@type": "HowToSection",
+      "name": "Prepare the sauce",
+      "itemListElement": [
+        {"@type": "HowToStep", "text": "Heat marinara in a saucepan."},
+        {"@type": "HowToStep", "text": "Season with salt and pepper."}
+      ]
+    },
+    {
+      "@type": "HowToSection",
+      "name": "Assemble the dish",
+      "itemListElement": [
+        {"@type": "HowToStep", "text": "Layer pasta and sauce in a baking dish."},
+        {"@type": "HowToStep", "text": "Add ricotta and mozzarella."}
+      ]
+    },
+    {
+      "@type": "HowToStep",
+      "text": "Bake at 375F for 30 minutes."
+    }
+  ],
+  "nutrition": {
+    "@type": "NutritionInformation",
+    "calories": "550 calories"
+  }
+}
+</script>
+</body>
+</html>

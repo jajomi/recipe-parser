@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head><title>Multi-type Recipe</title></head>
+<body>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": ["Recipe", "NewsArticle"],
+  "name": "Array Type Soup",
+  "author": {
+    "@type": "Organization",
+    "name": "Soup Kitchen"
+  },
+  "description": "A warm bowl of soup.",
+  "image": "https://example.com/soup.jpg",
+  "prepTime": "PT15M",
+  "cookTime": "PT45M",
+  "totalTime": "PT1H",
+  "recipeYield": "8 cups",
+  "recipeCategory": "Soup",
+  "recipeCuisine": "French",
+  "recipeIngredient": [
+    "4 cups broth",
+    "2 cups vegetables",
+    "1 tsp thyme"
+  ],
+  "recipeInstructions": [
+    {
+      "@type": "HowToStep",
+      "text": "Bring broth to a boil."
+    },
+    {
+      "@type": "HowToStep",
+      "text": "Add vegetables and simmer."
+    }
+  ],
+  "nutrition": {
+    "@type": "NutritionInformation",
+    "calories": "200"
+  }
+}
+</script>
+</body>
+</html>
