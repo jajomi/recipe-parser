@@ -2,6 +2,7 @@ plugins {
 	id 'java'
 	id 'org.springframework.boot' version '4.1.0'
 	id 'io.spring.dependency-management' version '1.1.7'
+	id 'org.graalvm.buildtools.native' version '0.10.5'
 }
 
 group = 'dev.jasonmiller'
@@ -9,7 +10,7 @@ version = '0.0.1-SNAPSHOT'
 
 java {
 	toolchain {
-		languageVersion = JavaLanguageVersion.of(21)
+		languageVersion = JavaLanguageVersion.of(25)
 	}
 }
 
@@ -31,4 +32,17 @@ dependencies {
 
 tasks.named('test') {
 	useJUnitPlatform()
+}
+
+graalvmNative {
+	binaries {
+		test {
+			buildArgs.addAll(
+				'--initialize-at-build-time=org.junit',
+				'--initialize-at-build-time=org.junit.platform',
+				'--initialize-at-build-time=org.junit.jupiter'
+			)
+			resources.autodetect()
+		}
+	}
 }

@@ -5,9 +5,10 @@
 
 **Extract structured recipe data from any URL — powered by JSON-LD and Gemini AI**
 
-[![Java](https://img.shields.io/badge/Java-21-3c873a?style=flat-square&logo=openjdk)](https://openjdk.org)
+[![Java](https://img.shields.io/badge/Java-25-3c873a?style=flat-square&logo=openjdk)](https://openjdk.org)
 [![Spring Boot](https://img.shields.io/badge/Spring%20Boot-4.1.0-6db33f?style=flat-square&logo=springboot)](https://spring.io/projects/spring-boot)
-[![License](https://img.shields.io/badge/License-MIT-yellow?style=flat-square)](LICENSE)
+[![License: AGPL v3](https://img.shields.io/badge/License-AGPL_v3%2B-blue)](https://gnu.org)
+
 
 [Overview](#overview) • [Features](#features) • [Getting started](#getting-started) • [API reference](#api-reference) • [Configuration](#configuration) • [Testing](#testing)
 
@@ -37,12 +38,13 @@ Request → RecipeController → RecipeParsingService → PageFetcher (Jsoup)
 - **Extensible extractor chain** — Strategy pattern (`RecipeExtractor` interface) makes it easy to add new extraction methods (e.g., microdata, headless browser).
 - **Built-in rate limiting** — Daily request cap for the Gemini API to stay within free-tier quotas.
 - **Normalized output** — Consistent JSON response shape regardless of extraction method.
+- **GraalVM native image** — Compiles to a standalone native executable with sub-100ms startup time and no JVM required.
 
 ## Getting started
 
 ### Prerequisites
 
-- **Java 21** or later
+- **Java 25** or later
 - **Git**
 - *(Optional)* A [Google Gemini API key](https://aistudio.google.com/apikey) for LLM-based extraction fallback
 
@@ -70,6 +72,29 @@ The server starts on `http://localhost:8080`.
 | Variable | Required | Description |
 |----------|----------|-------------|
 | `GEMINI_API_KEY` | No | Google Gemini API key for LLM fallback extraction. Without it, pages without JSON-LD return `NO_RECIPE_FOUND`. |
+
+### Native image (GraalVM)
+
+The application can be compiled to a native executable for near-instant startup (~80ms vs ~2-5s on JVM).
+
+**Prerequisites:**
+- [GraalVM](https://www.graalvm.org/) 25+ with `native-image` installed
+- `GRAALVM_HOME` environment variable set
+
+```bash
+# Build native executable
+./gradlew nativeCompile
+
+# Run the native executable
+./build/native/nativeCompile/recipe-parser
+```
+
+To build a native Docker image (requires Docker):
+
+```bash
+./gradlew bootBuildImage
+docker run --rm -p 8080:8080 docker.io/library/recipe-parser:0.0.1-SNAPSHOT
+```
 
 ## API reference
 

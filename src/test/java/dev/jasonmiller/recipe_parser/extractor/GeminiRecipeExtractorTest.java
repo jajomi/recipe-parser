@@ -299,7 +299,7 @@ class GeminiRecipeExtractorTest {
     void buildResponseSchema_containsExpectedProperties() {
         Map<String, Object> schema = extractor.buildResponseSchema();
 
-        assertEquals("object", schema.get("type"));
+        assertEquals("OBJECT", schema.get("type"));
 
         @SuppressWarnings("unchecked")
         Map<String, Object> properties = (Map<String, Object>) schema.get("properties");
